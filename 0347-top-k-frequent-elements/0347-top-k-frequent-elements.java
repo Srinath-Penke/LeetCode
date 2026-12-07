@@ -1,26 +1,29 @@
+
 class Solution {
     public int[] topKFrequent(int[] nums, int k) {
         Map<Integer, Integer> map = new HashMap<>();
-
-        for (int i: nums)
-            map.put(i, map.getOrDefault(i, 0) + 1);
+        for (int num : nums)
+            map.put(num, map.getOrDefault(num, 0) + 1);
 
         List<Integer>[] bucket = new List[nums.length + 1];
-        
-        for (Map.Entry<Integer, Integer> i: map.entrySet()) {
-            if (bucket[i.getValue()] == null) {
-                bucket[i.getValue()] = new ArrayList<>();
-            }
-            bucket[i.getValue()].add(i.getKey());
+        for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
+            int freq = entry.getValue();
+
+            if (bucket[freq] == null)
+                bucket[freq] = new ArrayList<>();
+
+            bucket[freq].add(entry.getKey());
         }
 
-        int[] result = new int[k];
         int index = 0;
+        int[] result = new int[k];
         for (int i = bucket.length - 1; i >= 0; i--) {
+
             if (bucket[i] == null) continue;
-            for (int val: bucket[i]) {
+
+            for (int num : bucket[i]) {
                 if (index == k) return result;
-                result[index++] = val;
+                result[index++] = num;
             }
         }
 
