@@ -6,7 +6,7 @@ class Solution {
         int best = 0;
         for (int i: seen) {
             if (seen.contains(i - 1)) continue;
-                seen.add(i);
+
             int len = 1;
             while (seen.contains(i + len)) len++;
 
