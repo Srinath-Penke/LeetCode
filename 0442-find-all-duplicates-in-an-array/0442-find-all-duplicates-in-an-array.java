@@ -3,9 +3,9 @@ class Solution {
         List<Integer> result = new ArrayList<>();
 
         for (int num: nums) {
-            int i = Math.abs(num) - 1;
-            if (nums[i] < 0) result.add(i + 1);
-            nums[i] *= -1;
+            int index = Math.abs(num) - 1;
+            if (nums[index] < 0) result.add(index + 1);
+            nums[index] *= -1;
         }
 
         return result;
