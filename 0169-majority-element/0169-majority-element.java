@@ -1,18 +1,13 @@
 class Solution {
     public int majorityElement(int[] nums) {
-        int val = nums[0];
+        int value = 0;
         int counter = 0;
 
         for (int i: nums) {
-            if (i == val) counter++;
-            else counter--;
-            
-            if (counter < 0) {
-                val = i;
-                counter = 1;
-            }
+            if (counter == 0) value = i;
+            counter += (value == i) ? 1 : -1;
         }
 
-        return val;
+        return value;
     }
 }
