@@ -6,15 +6,12 @@ class Solution {
         int val = 0;
         int best = 0;
         while (l < r) {
-            if (height[l] < height[r]) {
-                val = height[l] * (r - l);
-                l++;
-            } else {
-                val = height[r] * (r - l);
-                r--;
-            }
-
+            int min = Math.min(height[l], height[r]);
+            val = min * (r - l);
             best = Math.max(best, val);
+
+            while (l < r && height[l] <= min) l++;
+            while (l < r && height[r] <= min) r--;
         }
 
         return best;
